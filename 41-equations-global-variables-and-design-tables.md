@@ -47,17 +47,33 @@ If idx < 0 Then MsgBox "Failed to add equation."
 ```vb
 Function SetGlobalVariable(swEqMgr As SldWorks.EquationMgr, name As String, value As Double) As Boolean
     Dim i As Long
+    Dim eqText As String
+    Dim eqName As String
+    Dim p As Long
+
+    SetGlobalVariable = False
     For i = 0 To swEqMgr.GetCount - 1
         If swEqMgr.GlobalVariable(i) Then
-            ' Equation text format: "Name"=value
-            If InStr(1, swEqMgr.Equation(i), """" & name & """", vbTextCompare) > 0 Then
-                swEqMgr.Equation(i) = """" & name & """=" & CStr(value)
-                SetGlobalVariable = True
-                Exit Function
+            eqText = swEqMgr.Equation(i)
+            p = InStr(1, eqText, "=", vbTextCompare)
+            If p > 0 Then
+                ' Left side of "=" is the variable name; strip surrounding quotes.
+                eqName = Trim$(Left$(eqText, p - 1))
+                If Len(eqName) >= 2 Then
+                    If Left$(eqName, 1) = """" And Right$(eqName, 1) = """" Then
+                        eqName = Mid$(eqName, 2, Len(eqName) - 2)
+                    End If
+                End If
+
+                ' Compare the full name, not a substring.
+                If StrComp(eqName, name, vbTextCompare) = 0 Then
+                    swEqMgr.Equation(i) = """" & name & """=" & CStr(value)
+                    SetGlobalVariable = True
+                    Exit Function
+                End If
             End If
         End If
     Next i
-    SetGlobalVariable = False
 End Function
 
 ' Usage:
@@ -65,6 +81,8 @@ If SetGlobalVariable(swEqMgr, "Height", 150) Then
     swModel.ForceRebuild3 True
 End If
 ```
+
+> **Note:** The match depends on the equation text format (spacing/quotes). If the equation is written differently, adjust the parsing; inspect the actual `Equation(i)` text before relying on it.
 
 ### Units warning
 A global variable is a bare number evaluated in **document units** (for example mm in an MMGS part). Do not assume SI meters here — that rule applies to geometry APIs (see `29`). Confirm document units before setting values.
@@ -135,12 +153,14 @@ End If
 - [ ] Units and locale separators checked
 - [ ] Original configuration restored after batch
 
-## Sources (Official / Trusted)
-- Change value of global variable (Codestack): https://www.codestack.net/solidworks-api/document/change-global-variable-value
+## Sources (Official)
 - Design tables and equations (SOLIDWORKS Help): https://help.solidworks.com/2020/english/SolidWorks/sldworks/c_equations_and_design_tables.htm
+- SOLIDWORKS API Help (versioned): https://help.solidworks.com/
+
+## Sources (Community / Cross-check)
+- Change value of global variable (Codestack): https://www.codestack.net/solidworks-api/document/change-global-variable-value
 - Using Excel with the SOLIDWORKS API (CADSharp): https://www.cadsharp.com/blog/using-microsoft-excel-with-the-solidworks-api
 - Equations from code (reference notes): https://github.com/MoZ200701/SW-Macro-Database/blob/main/entries/equations/01-global-variables-from-code.md
-- SOLIDWORKS API Help (versioned): https://help.solidworks.com/
 
 ## Related Files
 - `21-custom-properties-configurations-cutlists.md`

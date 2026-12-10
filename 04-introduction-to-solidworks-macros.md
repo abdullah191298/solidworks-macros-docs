@@ -46,7 +46,7 @@ A macro may not be the best choice when:
 - API behavior can vary by SOLIDWORKS version.
 - Some actions require good understanding of the API object model.
 - Macros can make unwanted changes if run in the wrong context.
-- Macros written for newer SOLIDWORKS versions may fail on older versions (APIs are not forward compatible). Always confirm the target version first (see `16-macro-version-updates-2014-to-now.md`).
+- Macros written for newer SOLIDWORKS versions may fail on older versions (see the compatibility definitions in `16-macro-version-updates-2014-to-now.md`). Always confirm the target version first.
 
 ## Basic Workflow (Recommended)
 1. Identify a repetitive task.

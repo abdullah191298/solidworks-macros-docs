@@ -63,7 +63,9 @@ A PropertyManager page makes input look native. Steps:
 5. Close with OK/Cancel and clean up the handler.
 
 ```csharp
-// Simplified: create a page and add a group/textbox in the handler.
+// PSEUDOCODE ONLY - illustrative, not compilable.
+// options, handler, and errors are intentionally undefined here;
+// define them for the target SOLIDWORKS version before use.
 IPropertyManagerPage2 page = swApp.CreatePropertyManagerPage(
     "My Tool", options, handler, ref errors);
 page.AddGroupBox(groupId, "Options");
@@ -112,10 +114,12 @@ Key ideas:
 - [ ] Deployment/registration tested per-user and per-machine as intended
 - [ ] Source and version notes stored
 
-## Sources (Official / Trusted)
+## Sources (Official)
 - Create PropertyManager Page Example (C#): https://help.solidworks.com/2025/English/api/sldworksapi/Create_PropertyManager_Page_Example_CSharp.htm
 - Inspecting the C# Add-in Template: https://help.solidworks.com/2026/english/api/sldworksapiprogguide/Overview/Using_SolidWorks_C__Add-In_Wizard_to_Create_C__Add-In.htm
-- Overview of Macro Features: https://help.solidworks.com/2027/english/api/sldworksapiprogguide/Macro_Features/Overview_of_Macro_Features.htm
+- Overview of Macro Features: https://help.solidworks.com/2027/english/api/sldworksapiprogguide/Macro_Features/Overview_of_Macro_Features.htm (مرجع مستقبلي - تحقق من توفره)
+
+## Sources (Community / Cross-check)
 - SolidWorksAddinFramework (open-source helpers): https://github.com/Weingartner/SolidworksAddinFramework
 - Macro vs add-in vs app (decision guide): https://swmacroflow.in/guides/do-you-need-a-solidworks-add-in
 

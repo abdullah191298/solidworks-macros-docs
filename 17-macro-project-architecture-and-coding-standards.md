@@ -28,6 +28,11 @@ Use modules by responsibility:
 - Return status from functions (`Boolean`) and handle failures.
 
 ## Standard Macro Template (VBA)
+
+> **Reference required:** In the VBA editor, add the SOLIDWORKS Type Library via `Tools > References` before using `SldWorks.*` types or API constants such as `swDocDRAWING`.
+>
+> **Illustrative structure only:** The template calls `ExportActiveDrawingToPdf`, which is not defined in this file. Implement it before use, or replace the call.
+
 ```vb
 Option Explicit
 
@@ -50,6 +55,17 @@ Sub main()
 ErrHandler:
     MsgBox "Error in " & MACRO_NAME & ": " & Err.Description, vbCritical
 End Sub
+```
+
+## Missing Helper Stub (Illustrative)
+> Replace this stub with a real implementation before using the template.
+
+```vb
+' Stub only - not a real export implementation.
+Function ExportActiveDrawingToPdf(swModel As SldWorks.ModelDoc2) As Boolean
+    ExportActiveDrawingToPdf = False
+    MsgBox "ExportActiveDrawingToPdf is not implemented yet.", vbExclamation
+End Function
 ```
 
 ## Guard Function Pattern

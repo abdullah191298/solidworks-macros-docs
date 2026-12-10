@@ -8,7 +8,7 @@ In companies, different teams/sites may run different SOLIDWORKS versions/SPs. A
 
 ## Core Rules
 - **Version-first:** Always identify target SOLIDWORKS year/SP before coding/running.
-- **Backward compatible, not forward compatible:** Old APIs usually work in newer SW; new APIs fail in older SW.
+- **Compatibility direction:** See the definitions in `16-macro-version-updates-2014-to-now.md` (older→newer vs newer→older).
 - **Check Availability:** Verify every API member in version-matched Help.
 - **Check signatures:** Versioned methods (`OpenDoc6`, etc.) can have different parameters.
 - **Document support matrix:** Record which macro version supports which SOLIDWORKS versions.

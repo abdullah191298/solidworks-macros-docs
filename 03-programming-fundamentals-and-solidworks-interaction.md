@@ -8,12 +8,13 @@ Explain the basic programming concepts needed to understand and write SOLIDWORKS
 ### 1. Variables and Types
 Variables store data (objects, numbers, text, etc.). In SOLIDWORKS macros, you commonly store API objects.
 
+> **Reference required:** Before using `SldWorks.*` types or constants such as `swDocPART`, add the version-matched SOLIDWORKS Type Library in the VBA editor (`Tools > References`).
+
 ```vb
 Option Explicit
 
 Dim swApp As SldWorks.SldWorks
 Dim swModel As SldWorks.ModelDoc2
-Dim swPart As SldWorks.PartDoc
 Dim filePath As String
 Dim errors As Long
 Dim warnings As Long
@@ -134,7 +135,7 @@ The same SOLIDWORKS object model is used, but syntax differs (C# or VB.NET):
 - **Macro = automation script** using SOLIDWORKS API objects.
 - **Object model matters:** You usually navigate from `SldWorks` -> `ModelDoc2` -> specific managers/objects.
 - **Context matters:** The same code may behave differently in parts, assemblies, and drawings.
-- **Version matters:** Confirm the target SOLIDWORKS year/SP before using API calls (APIs are backward compatible, not forward compatible).
+- **Version matters:** Confirm the target SOLIDWORKS year/SP before using API calls. See the compatibility definitions in `16-macro-version-updates-2014-to-now.md`.
 
 ## Common Beginner Mistakes
 - Forgetting `Option Explicit`

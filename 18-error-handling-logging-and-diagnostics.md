@@ -79,9 +79,10 @@ End Sub
 ## API Return Codes (Important)
 Many SOLIDWORKS API methods return status codes instead of throwing errors. Always capture them:
 ```vb
+Dim saveOK As Boolean
 Dim errs As Long, warns As Long
-boolstatus = swModel.Extension.SaveAs(outPath, 0, 0, Nothing, errs, warns)
-If errs <> 0 Then
+saveOK = swModel.Extension.SaveAs(outPath, 0, 0, Nothing, errs, warns)
+If (Not saveOK) Or (errs <> 0) Then
     LogLine "ERROR", "SaveAs", "Save failed. errs=" & errs & " warns=" & warns
 End If
 ```

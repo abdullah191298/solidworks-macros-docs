@@ -158,13 +158,15 @@ Unsubscribe (`-=`) on teardown to avoid duplicate handlers and leaks.
 - [ ] Listener stops cleanly; no duplicate handlers
 - [ ] No UI freeze during normal use
 
-## Sources (Official / Trusted)
-- Handling SOLIDWORKS events (Codestack): https://blog.codestack.net/handling-solidworks-events
+## Sources (Official)
 - SOLIDWORKS Automation Triad (events, interoperability, Document Manager): https://blogs.solidworks.com/products/solidworks/the-solidworks-automation-triad
-- Run VBA macro on document load: https://www.codestack.net/solidworks-api/application/documents/handle-document-load
-- Handle document save events: https://www.codestack.net/solidworks-api/application/documents/handle-document-save
-- Run macro on new document creation: https://www.codestack.net/solidworks-api/application/documents/handle-new-document
 - SOLIDWORKS API Help (versioned): https://help.solidworks.com/
+
+## Sources (Community / Cross-check)
+- Handling SOLIDWORKS events (Codestack): https://blog.codestack.net/handling-solidworks-events
+- Run VBA macro on document load (Codestack): https://www.codestack.net/solidworks-api/application/documents/handle-document-load
+- Handle document save events (Codestack): https://www.codestack.net/solidworks-api/application/documents/handle-document-save
+- Run macro on new document creation (Codestack): https://www.codestack.net/solidworks-api/application/documents/handle-new-document
 
 ## Related Files
 - `09-solidworks-api-object-model-overview.md`

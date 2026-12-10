@@ -96,7 +96,10 @@ End Function
 - [ ] Decimal separators/dates handled for the locale
 - [ ] Paths with spaces/non-ASCII work
 
-## Sources (Official / Trusted)
+## Sources (Official)
+- None listed in this file yet. Use the version-matched SOLIDWORKS API Help linked from `01-official-documentation-and-trusted-links.md`, and verify type-name strings there.
+
+## Sources (Community / Cross-check)
 - SOLIDWORKS feature types reference (`GetTypeName2`): https://samernoufal.com/resources/solidworks-feature-types-reference
 - Get feature type names (Codestack): https://www.codestack.net/solidworks-api/document/features-manager/get-feature-type-name
 - `GetTypeName2` vs `GetTypeName` discussion (SOLIDWORKS forum): https://3dswym.3dexperience.3ds.com/question/solidworks-user-forum/feature-gettypename2-vs-gettypename_HpLtqiWwT26VPG5eArUUdA

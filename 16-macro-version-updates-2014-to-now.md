@@ -8,9 +8,15 @@ This file is the **version-compatibility reference** for SOLIDWORKS macros (2014
 Do not run, edit, or create a macro until this is known.
 
 Why this matters:
-- SOLIDWORKS API is generally **backward compatible** (older APIs often work in newer versions).
-- SOLIDWORKS API is **not forward compatible** (newer APIs/method signatures may fail in older versions).
+- Compatibility direction is defined below; it drives every version decision.
 - Macro tooling changed across versions (especially VBA/VSTA behavior), so a macro that works in one version may fail to load, edit, or run in another.
+
+## Compatibility Direction (Definitions)
+Use these two terms consistently across this documentation set:
+- **Backward compatible:** code/API written for an older SOLIDWORKS version still works in a newer version (old → new).
+- **Not forward compatible:** a newer version's API/code does not work in an older version; the older version cannot handle APIs added by a newer one (new → old).
+
+The rest of this file and the related files refer to this definition instead of re-explaining it.
 
 ## Required Version-Check Workflow (No-Error Gate)
 1. **Identify target environment**
@@ -49,32 +55,50 @@ Why this matters:
 
 | Version (Year) | Macro/API/Tooling Notes (What to Watch) | Compatibility Impact / Action |
 |---|---|---|
-| 2014 | VBA macros (`.swp`) are the common format; VSTA macros (VB.NET/C#) exist via VSTA 1.0. Macro recorder generates VBA/VSTA macros. | Verify all APIs exist in 2014 Help. Do not paste code using newer members. |
-| 2015 | VBA7 is used in SOLIDWORKS 2015+ (older releases used VBA6). VBA/VSTA 1.0 workflows continue. | Syntax is mostly the same, but environment/tooling differs from very old installs. Check API availability before reuse. |
-| 2016 | SOLIDWORKS 2016 API Release Notes include many new interfaces/methods (e.g., MBD/3D PDF APIs, `MirrorComponents3`, selection/annotation/table/mass-property additions). | 2016+ APIs may fail on 2014/2015. Back-port by using older equivalent methods. |
-| 2017 | VBA and VSTA 1.0 macro projects still common. VSTA 1.0 macros created in 2017 or earlier become important for later upgrade paths (2021+). | Keep source projects (`.vbproj/.csproj`) and document dependencies. |
-| 2018 | **Major change:** VSTA 2015 (VSTA 3.0) introduced alongside VSTA 1.0. Option to enable VSTA version appears in system options (transition period). .NET macros can be edited/debugged with Visual Studio (better workflow). | VSTA setup can break macro edit/run if components are missing. Confirm VSTA version setting and installed prerequisites. |
-| 2019 | Continued VSTA 1.0 / VSTA 3.0 transition period. SOLIDWORKS announced VSTA 1.0 end-of-life path (2020 last supported). | Stop creating new VSTA 1.0 macros; plan migration. |
-| 2020 | **Last version supporting VSTA 1.0** (per deprecation timeline). VSTA 3.0 is the forward path. | Migrate legacy VSTA 1.0 macros before upgrading to 2021+. |
-| 2021 | **Major change:** VSTA 2015 (VSTA 3.0) is active by default. VSTA 1.0 macros from previous releases are converted/upgraded when opened (upgrade flow). If VSTA is not installed, macro dialogs may show only VBA macros (`.swp`). | Opening old VSTA macros triggers conversion; test converted project/DLL on target machines. Keep backup of original. |
-| 2022 | Ongoing API additions (see 2022 API Release Notes). Macro model remains VBA + VSTA 2015 (3.0). | New API calls from 2022+ are not backward compatible with older versions. |
-| 2023 | Ongoing API additions and platform/workflow evolution (including SOLIDWORKS Connected considerations in some environments). | Validate in the exact target environment (Desktop/Connected) and version. |
-| 2024 | API additions continue. Examples from SOLIDWORKS/CADSharp ecosystem include custom property manager access improvements for cut-list/components and save-as-previous-version options in API. | Macros using 2024-only members will fail on 2023 and earlier. |
-| 2025 | VSTA 2015 remains the supported VSTA model; macro editing/running behavior continues under VSTA 2015 setup. 2025 API release notes include SP-specific additions (e.g., MBD STEP 242 data members in SP3 notes). | Confirm SP-level behavior when using newly added APIs. |
-| 2026 | Current online API Help/Release Notes available by version. Continue using version-matched docs and "Availability" checks. | Do not assume 2026 examples run on older installs. Pin docs to 2026 when targeting 2026. |
-| 2027 (Help available online) | API Help pages exist for 2027; use them only when targeting 2027. | Future-version docs are reference-only for older deployments. Never copy 2027-only APIs into 2014-2026 macros without checks. |
+| 2014 | VBA macros (`.swp`) are the common format; VSTA macros (VB.NET/C#) exist via VSTA 1.0. Macro recorder generates VBA/VSTA macros. `[غير مؤكد - تحقق من Release Notes لسنة 2014]` | Verify all APIs exist in 2014 Help. Do not paste code using newer members. |
+| 2015 | VBA7 is used in SOLIDWORKS 2015+ (older releases used VBA6). VBA/VSTA 1.0 workflows continue. `[غير مؤكد - تحقق من Release Notes لسنة 2015]` | Syntax is mostly the same, but environment/tooling differs from very old installs. Check API availability before reuse. |
+| 2016 | SOLIDWORKS 2016 API Release Notes include many new interfaces/methods (e.g., MBD/3D PDF APIs, `MirrorComponents3`, selection/annotation/table/mass-property additions). `[غير مؤكد - تحقق من Release Notes لسنة 2016]` | 2016+ APIs may fail on 2014/2015. Back-port by using older equivalent methods. |
+| 2017 | VBA and VSTA 1.0 macro projects still common. VSTA 1.0 macros created in 2017 or earlier become important for later upgrade paths (2021+). `[غير مؤكد - تحقق من Release Notes لسنة 2017]` | Keep source projects (`.vbproj/.csproj`) and document dependencies. |
+| 2018 | **Major change:** VSTA 2015 (VSTA 3.0) introduced alongside VSTA 1.0. Option to enable VSTA version appears in system options (transition period). .NET macros can be edited/debugged with Visual Studio (better workflow). `[غير مؤكد - تحقق من Release Notes لسنة 2018]` | VSTA setup can break macro edit/run if components are missing. Confirm VSTA version setting and installed prerequisites. |
+| 2019 | Continued VSTA 1.0 / VSTA 3.0 transition period. SOLIDWORKS announced VSTA 1.0 end-of-life path (2020 last supported). `[غير مؤكد - تحقق من Release Notes لسنة 2019]` | Stop creating new VSTA 1.0 macros; plan migration. |
+| 2020 | **Last version supporting VSTA 1.0** (per deprecation timeline). VSTA 3.0 is the forward path. `[غير مؤكد - تحقق من Release Notes لسنة 2020]` | Migrate legacy VSTA 1.0 macros before upgrading to 2021+. |
+| 2021 | **Major change:** VSTA 2015 (VSTA 3.0) is active by default. VSTA 1.0 macros from previous releases are converted/upgraded when opened (upgrade flow). If VSTA is not installed, macro dialogs may show only VBA macros (`.swp`). `[غير مؤكد - تحقق من Release Notes لسنة 2021]` | Opening old VSTA macros triggers conversion; test converted project/DLL on target machines. Keep backup of original. |
+| 2022 | Ongoing API additions - تحقق من Release Notes 2022. `[غير مؤكد - تحقق من Release Notes لسنة 2022]` | New API calls from 2022+ are not forward compatible with older versions. |
+| 2023 | Ongoing API additions - تحقق من Release Notes 2023. `[غير مؤكد - تحقق من Release Notes لسنة 2023]` | Validate in the exact target environment (Desktop/Connected) and version. |
+| 2024 | API additions continue. Examples from SOLIDWORKS/CADSharp ecosystem include custom property manager access improvements for cut-list/components and save-as-previous-version options in API. `[غير مؤكد - تحقق من Release Notes لسنة 2024]` | Macros using 2024-only members will fail on 2023 and earlier. |
+| 2025 | VSTA 2015 remains the supported VSTA model; macro editing/running behavior continues under VSTA 2015 setup. 2025 API release notes include SP-specific additions (e.g., MBD STEP 242 data members in SP3 notes). `[غير مؤكد - تحقق من Release Notes لسنة 2025]` | Confirm SP-level behavior when using newly added APIs. |
+| 2026 | Current online API Help/Release Notes available by version. Continue using version-matched docs and "Availability" checks. `[غير مؤكد - تحقق من Release Notes لسنة 2026]` | Do not assume 2026 examples run on older installs. Pin docs to 2026 when targeting 2026. |
+| 2027 (Help available online) | API Help pages exist for 2027; use them only when targeting 2027. (مرجع مستقبلي - تحقق من توفره) `[غير مؤكد - تحقق من Release Notes لسنة 2027]` | Future-version docs are reference-only for older deployments. Never copy 2027-only APIs into 2014-2026 macros without checks. |
+
+### Release Notes per Year (Official)
+The links below follow the documented versioned-URL pattern, but each path is unverified. `[غير مؤكد - تحقق من توفره]` If a year path differs, use the Help version selector and confirm the page loads before relying on it:
+- 2014: `https://help.solidworks.com/2014/english/api/sldworksapi/releasenotes-sldworksapi.html`
+- 2015: `https://help.solidworks.com/2015/english/api/sldworksapi/releasenotes-sldworksapi.html`
+- 2016: `https://help.solidworks.com/2016/english/api/sldworksapi/releasenotes-sldworksapi.html`
+- 2017: `https://help.solidworks.com/2017/english/api/sldworksapi/releasenotes-sldworksapi.html`
+- 2018: `https://help.solidworks.com/2018/english/api/sldworksapi/releasenotes-sldworksapi.html`
+- 2019: `https://help.solidworks.com/2019/english/api/sldworksapi/releasenotes-sldworksapi.html`
+- 2020: `https://help.solidworks.com/2020/english/api/sldworksapi/releasenotes-sldworksapi.html`
+- 2021: `https://help.solidworks.com/2021/english/api/sldworksapi/releasenotes-sldworksapi.html`
+- 2022: `https://help.solidworks.com/2022/english/api/sldworksapi/releasenotes-sldworksapi.html`
+- 2023: `https://help.solidworks.com/2023/english/api/sldworksapi/releasenotes-sldworksapi.html`
+- 2024: `https://help.solidworks.com/2024/english/api/sldworksapi/releasenotes-sldworksapi.html`
+- 2025: `https://help.solidworks.com/2025/english/api/sldworksapi/releasenotes-sldworksapi.html`
+- 2026: `https://help.solidworks.com/2026/english/api/sldworksapi/releasenotes-sldworksapi.html`
+- 2027: `https://help.solidworks.com/2027/english/api/sldworksapi/releasenotes-sldworksapi.html` (مرجع مستقبلي - تحقق من توفره)
 
 ## High-Impact Changes to Remember
 
 ### 1. VBA vs VSTA macro tooling timeline (critical)
+The dates below are a summary; each year's claim is tagged in the table above and linked in "Release Notes per Year (Official)" below.
 - **2014-2017:** VBA macros common; VSTA 1.0 common for .NET macros.
 - **2018:** VSTA 3.0 (VSTA 2015) introduced; transition period begins.
 - **2019-2020:** Migration window; **2020 is last VSTA 1.0 support**.
 - **2021+:** VSTA 2015 (3.0) is default; legacy VSTA 1.0 macros are upgraded/converted when opened.
 
 ### 2. API compatibility rule (critical)
-- **Backward compatible:** usually yes (older API calls often still work in newer SOLIDWORKS).
-- **Forward compatible:** no (newer API calls do not work in older SOLIDWORKS).
+- The definitions are in "Compatibility Direction (Definitions)" above.
+- Practical consequence: older API calls often still work in newer SOLIDWORKS; newer API calls do not work in older SOLIDWORKS.
 - If a macro fails on an older version with "method/property not found", "compile error", or missing member behavior, check whether the API was added in a newer version.
 
 ### 3. Versioned method names (common pattern)

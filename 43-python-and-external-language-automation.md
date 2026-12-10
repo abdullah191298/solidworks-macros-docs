@@ -140,7 +140,7 @@ if __name__ == "__main__":
 
 ## Version Notes (2014-Now)
 - COM ProgID and API members follow the SOLIDWORKS version; verify method signatures per version (see `16`).
-- Newer-version-only APIs fail when the installed SOLIDWORKS is older (not forward compatible).
+- Compatibility follows the definitions in `16-macro-version-updates-2014-to-now.md`; newer-version-only APIs fail when the installed SOLIDWORKS is older.
 - Ensure Python and the installed SOLIDWORKS match in bitness and that `pywin32` is current.
 
 ## Test Checklist
@@ -152,11 +152,13 @@ if __name__ == "__main__":
 - [ ] Batch export tested on sample folder
 - [ ] Documents closed; no locked files; errors logged
 
-## Sources (Official / Trusted)
+## Sources (Official)
+- SOLIDWORKS API Help (versioned): https://help.solidworks.com/
+
+## Sources (Community / Cross-check)
 - The SOLIDWORKS API from Python (SwPy guide): https://muerus.github.io/SolidWorks-Python/guide/05-solidworks-api.html
 - SOLIDWORKS macros: record/edit/run and Python notes: https://docs.solidise.com/blog/solidworks-macros
 - Running a SOLIDWORKS macro from Python: https://codegive.com/blog/How_to_run_a_SolidWorks_macro_directly_using_Python.php
-- SOLIDWORKS API Help (versioned): https://help.solidworks.com/
 
 ## Related Files
 - `20-batch-processing-and-file-automation.md`

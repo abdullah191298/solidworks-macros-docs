@@ -13,6 +13,10 @@ Provide a practical guide for debugging SOLIDWORKS macros, testing them safely, 
 
 ### Useful Debug Pattern
 ```vb
+If swModel Is Nothing Then
+    MsgBox "No active document.", vbExclamation
+    Exit Sub
+End If
 Debug.Print "Type=" & swModel.GetType()
 Debug.Print "Path=" & swModel.GetPathName()
 ```
@@ -31,6 +35,41 @@ Always test in layers:
 - Missing custom property / missing feature / empty selection
 - Large assembly or complex drawing (performance)
 - Different SOLIDWORKS version than where macro was written (if applicable)
+
+## Minimal Test Macro
+Run this on a copy of the file only. It verifies that a document is active and reports its type through `LogLine`.
+
+> **Dependency:** `LogLine` is defined in `18-error-handling-logging-and-diagnostics.md`. Copy that helper into the same module before running this code, or it will not compile.
+
+```vb
+Option Explicit
+
+Sub TestActiveDocument()
+    Dim swApp As SldWorks.SldWorks
+    Dim swModel As SldWorks.ModelDoc2
+    Dim docType As Long
+
+    Set swApp = Application.SldWorks
+    Set swModel = swApp.ActiveDoc
+
+    If swModel Is Nothing Then
+        LogLine "WARN", "TestActiveDocument", "No active document."
+        Exit Sub
+    End If
+
+    docType = swModel.GetType()
+    Select Case docType
+        Case swDocPART
+            LogLine "INFO", "TestActiveDocument", "Part: " & swModel.GetPathName()
+        Case swDocASSEMBLY
+            LogLine "INFO", "TestActiveDocument", "Assembly: " & swModel.GetPathName()
+        Case swDocDRAWING
+            LogLine "INFO", "TestActiveDocument", "Drawing: " & swModel.GetPathName()
+        Case Else
+            LogLine "WARN", "TestActiveDocument", "Unsupported type: " & docType
+    End Select
+End Sub
+```
 
 ## Common Errors and Fixes
 
@@ -51,11 +90,14 @@ Always test in layers:
 - **Fix:** Validate `GetPathName()` and target folder before export.
 
 ### Missing VBA references
-- **Cause:** Broken library references.
-- **Fix:** VBA editor > `Tools > References` and resolve missing items.
+- **Cause:** Broken or missing library references.
+- **Typical references:**
+  - **SOLIDWORKS type library** for the installed version (the display name includes the version year).
+  - **Microsoft Excel Object Library** only if the macro automates Excel.
+- **Fix:** VBA editor > `Tools > References`, clear any `MISSING:` entries, add the version-matched SOLIDWORKS type library, then compile.
 
 ### API not available in this SOLIDWORKS version / compile error on method
-- **Cause:** Macro uses a newer API than the target SOLIDWORKS version supports (forward-compatibility issue).
+- **Cause:** Macro uses a newer API than the target SOLIDWORKS version supports (see the compatibility definitions in `16-macro-version-updates-2014-to-now.md`).
 - **Fix:** Confirm target version first, check API Help "Availability" for that version, then replace with an older supported method/signature or alternate logic (see `16-macro-version-updates-2014-to-now.md`).
 
 ### Wrong number of arguments / signature mismatch

@@ -84,7 +84,7 @@ Collect common SOLIDWORKS macro issues and practical fixes, plus guidance on whe
 - If using late binding, remove unused library references.
 
 ### 8. Macro works in one SOLIDWORKS version but fails in another
-**Cause:** API/version mismatch (forward-compatibility issue), VSTA tooling differences, or changed behavior.
+**Cause:** API/version mismatch (see the compatibility definitions in `16-macro-version-updates-2014-to-now.md`), VSTA tooling differences, or changed behavior.
 **Fixes:**
 - Confirm the target SOLIDWORKS year/SP first (see `16-macro-version-updates-2014-to-now.md`).
 - Check each failing API call in the target version's API Help (Availability).

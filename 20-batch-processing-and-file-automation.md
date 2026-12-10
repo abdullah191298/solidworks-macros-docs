@@ -33,6 +33,7 @@ Sub main()
     fileName = Dir(folderPath & "*.slddrw")
 
     Do While fileName <> ""
+        ' Pass True as the third argument if the batch must save changes.
         ProcessDrawing swApp, folderPath & fileName
         fileName = Dir()
     Loop
@@ -43,25 +44,45 @@ End Sub
 
 ## Safe Open/Process/Close Pattern
 ```vb
-Sub ProcessDrawing(swApp As SldWorks.SldWorks, fullPath As String)
+Sub ProcessDrawing(swApp As SldWorks.SldWorks, fullPath As String, _
+                   Optional ByVal saveChanges As Boolean = False)
+    On Error GoTo ErrHandler
+
     Dim swModel As SldWorks.ModelDoc2
     Dim errors As Long, warnings As Long
     Dim openedPath As String
 
     Set swModel = swApp.OpenDoc6(fullPath, swDocDRAWING, swOpenDocOptions_Silent, "", errors, warnings)
     If swModel Is Nothing Then
-        Debug.Print "FAILED OPEN: " & fullPath & " (" & errors & ")"
+        LogLine "ERROR", "OpenDoc6", fullPath & " (errors=" & errors & ")"
         Exit Sub
     End If
 
     ' TODO: process (export/update/check)
 
     openedPath = swModel.GetPathName()
-    swModel.Save3 swSaveAsOptions_Silent, errors, warnings ' only if needed
+
+    ' Save only when the caller explicitly requests it.
+    If saveChanges Then
+        swModel.Save3 swSaveAsOptions_Silent, errors, warnings
+        If errors <> 0 Then
+            LogLine "ERROR", "Save3", openedPath & " (errors=" & errors & ")"
+        End If
+    End If
+
     swApp.CloseDoc openedPath
-    Debug.Print "OK: " & fullPath
+    LogLine "INFO", "ProcessDrawing", "OK: " & fullPath
+    Exit Sub
+
+ErrHandler:
+    LogLine "ERROR", "ProcessDrawing", fullPath & " | " & Err.Number & " - " & Err.Description
+    On Error Resume Next
+    If Not swModel Is Nothing Then swApp.CloseDoc swModel.GetPathName()
+    On Error GoTo 0
 End Sub
 ```
+
+> **Dependency:** `LogLine` is defined in `18-error-handling-logging-and-diagnostics.md`. Copy that helper into the same module before running this code, or it will not compile.
 
 ## Important Rules
 - **Always log per file** (success/fail + reason).

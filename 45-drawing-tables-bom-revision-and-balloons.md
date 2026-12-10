@@ -130,11 +130,13 @@ Tables expose row/column counts and cell text. Use counts to bound loops and rea
 - [ ] Multi-sheet drawing handled
 - [ ] Errors/warnings and missing data logged
 
-## Sources (Official / Trusted)
-- Tables (BOM, General, Revision) automation (Codestack): https://www.codestack.net/solidworks-api/document/tables
-- Insert and Show BOM Table and BOM Balloon Example (VBA): https://help.solidworks.com/2027/english/api/sldworksapi/Insert_and_Show_BOM_Table_and_BOM_Balloon_Example_VB.htm
-- Check drawing BOM availability (VBA checks): https://thetechthinker.com/check-solidworks-drawing-bom-availability-vba
+## Sources (Official)
+- Insert and Show BOM Table and BOM Balloon Example (VBA): https://help.solidworks.com/2027/english/api/sldworksapi/Insert_and_Show_BOM_Table_and_BOM_Balloon_Example_VB.htm (مرجع مستقبلي - تحقق من توفره)
 - SOLIDWORKS API Help (versioned): https://help.solidworks.com/
+
+## Sources (Community / Cross-check)
+- Tables (BOM, General, Revision) automation (Codestack): https://www.codestack.net/solidworks-api/document/tables
+- Check drawing BOM availability (VBA checks): https://thetechthinker.com/check-solidworks-drawing-bom-availability-vba
 
 ## Related Files
 - `24-drawing-automation-advanced.md`

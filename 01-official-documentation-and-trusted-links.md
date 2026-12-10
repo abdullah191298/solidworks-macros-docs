@@ -5,7 +5,7 @@ Centralize trusted, version-correct references for SOLIDWORKS macros, VBA, VSTA,
 
 ## Mandatory Version Note (Do This First)
 Before using any API example or page, confirm the **target SOLIDWORKS version/year** (and SP if possible).  
-Use the matching version of the Help/API docs to avoid forward-compatibility errors. See `16-macro-version-updates-2014-to-now.md`.
+Use the matching version of the Help/API docs to avoid forward-compatibility errors. See `16-macro-version-updates-2014-to-now.md` for the compatibility definitions and version notes.
 
 ## Official SOLIDWORKS Resources (Primary)
 
@@ -53,8 +53,9 @@ Use the matching version of the Help/API docs to avoid forward-compatibility err
 6. Check local SDK examples for working sample code.
 7. Test in the target SOLIDWORKS version on a sample file.
 
-## Trusted Community/Reference Hubs (Use for Cross-Checking)
-- SOLIDWORKS Community/Forums (official): https://community.solidworks.com/
+## Community Reference Hubs (Cross-check only)
+These are independent community sources, not official SOLIDWORKS documentation.
+- SOLIDWORKS Community/Forums: https://community.solidworks.com/
 - CADSharp (API articles/summaries): https://www.cadsharp.com/blog/
 - Codestack (SOLIDWORKS API examples/guides): https://www.codestack.net/solidworks-api/
 - CAD Booster (macro fundamentals/debugging): https://cadbooster.com/macros-for-solidworks-the-absolute-basics/

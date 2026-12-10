@@ -14,7 +14,7 @@ Read and write SOLIDWORKS file data **without starting SOLIDWORKS** using the SO
 - Cases where a license key cannot be obtained (see Licensing below).
 
 ## Mandatory Version Note
-Confirm target SOLIDWORKS year/SP and verify Document Manager interfaces in that version's Help (see `16`). Document Manager is **backward compatible** (can read older files) but **not forward compatible** (a key/file for a newer release cannot be read by an older key).
+Confirm target SOLIDWORKS year/SP and verify Document Manager interfaces in that version's Help (see `16`). Document Manager follows the compatibility direction defined in `16-macro-version-updates-2014-to-now.md`: it can read older files, but a key/file for a newer release cannot be read by an older key.
 
 ## The SOLIDWORKS Automation Triad
 Three related capabilities are often confused (see `40` and `37` as well):
@@ -109,12 +109,14 @@ This is ideal for missing-reference audits and building fast BOM/metadata report
 - [ ] Bulk rename/replace tested on copies
 - [ ] Backups and rollback available
 
-## Sources (Official / Trusted)
-- Introduction to SOLIDWORKS Document Manager API (Codestack): https://www.codestack.net/solidworks-document-manager-api
-- Connect to Document Manager application: https://www.codestack.net/solidworks-document-manager-api/getting-started/create-connection
+## Sources (Official)
 - Document Manager API Help (versioned): https://help.solidworks.com/2020/english/api/swdocmgrapi/Welcome-swdocmgrapi.html
-- What is the Document Manager API (overview): https://mechanitec.ca/solidworks-document-management-api
 - SOLIDWORKS API Help (versioned): https://help.solidworks.com/
+
+## Sources (Community / Cross-check)
+- Introduction to SOLIDWORKS Document Manager API (Codestack): https://www.codestack.net/solidworks-document-manager-api
+- Connect to Document Manager application (Codestack): https://www.codestack.net/solidworks-document-manager-api/getting-started/create-connection
+- What is the Document Manager API (overview): https://mechanitec.ca/solidworks-document-management-api
 
 ## Related Files
 - `20-batch-processing-and-file-automation.md`

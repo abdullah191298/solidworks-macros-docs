@@ -124,10 +124,12 @@ For multi-body parts, export each body to its own file and include body name/mat
 - [ ] DXF/DWG export verified in a receiving system
 - [ ] Original config/flat state restored
 
-## Sources (Official / Trusted)
+## Sources (Official)
+- SOLIDWORKS API Help (`ISheetMetalFeatureData`, `IFlatPatternFeatureData`, versioned): https://help.solidworks.com/
+
+## Sources (Community / Cross-check)
 - Find cut-list item from the sheet metal flat pattern (Codestack): https://www.codestack.net/solidworks-api/document/sheet-metal/get-body-flat-pattern
 - Colorize cut-list items (Codestack): https://www.codestack.net/solidworks-api/document/cut-lists/colorize-cut-lists
-- SOLIDWORKS API Help (`ISheetMetalFeatureData`, `IFlatPatternFeatureData`, versioned): https://help.solidworks.com/
 
 ## Related Files
 - `21-custom-properties-configurations-cutlists.md`
